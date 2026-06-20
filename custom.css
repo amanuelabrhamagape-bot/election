@@ -1,0 +1,176 @@
+/* International Voting System - Custom Styles */
+
+/* Amharic (Ethiopic script) typography */
+html.lang-am body,
+html.lang-am {
+    font-family: 'Noto Sans Ethiopic', system-ui, -apple-system, sans-serif;
+}
+html.lang-am .nav-link,
+html.lang-am h1,
+html.lang-am h2,
+html.lang-am h3 {
+    line-height: 1.6;
+}
+
+.glass-nav {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+.dark .glass-nav {
+    background: rgba(15, 23, 42, 0.9);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+.dark .glass-card {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link {
+    @apply px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition;
+}
+
+.btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-gov-accent text-white font-semibold rounded-lg hover:bg-blue-700 transition shadow-lg hover:shadow-xl;
+}
+
+.btn-primary-sm {
+    @apply px-4 py-2 bg-gov-accent text-white text-sm font-semibold rounded-lg hover:bg-blue-700 transition;
+}
+
+.btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 border-2 border-gov-primary text-gov-primary dark:text-white dark:border-white font-semibold rounded-lg hover:bg-gov-primary hover:text-white transition;
+}
+
+.hero-gradient {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 50%, #1e40af 100%);
+}
+
+.stat-card {
+    @apply glass-card rounded-2xl p-6 text-center transform hover:scale-105 transition duration-300;
+}
+
+.candidate-card {
+    @apply glass-card rounded-2xl overflow-hidden cursor-pointer border-2 border-transparent hover:border-gov-accent transition-all duration-300;
+}
+.candidate-card.selected {
+    @apply border-gov-accent ring-4 ring-blue-200 dark:ring-blue-900;
+}
+
+.form-input {
+    @apply w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-600 dark:bg-slate-800 focus:ring-2 focus:ring-gov-accent focus:border-transparent outline-none transition;
+}
+
+.form-label {
+    @apply block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1;
+}
+
+/* High contrast mode */
+body.high-contrast {
+    filter: contrast(1.4);
+}
+body.high-contrast .glass-card,
+body.high-contrast .glass-nav {
+    background: #fff !important;
+    border: 2px solid #000 !important;
+}
+.dark body.high-contrast {
+    filter: contrast(1.5) invert(0);
+}
+
+/* Leaflet election maps */
+.election-map-container {
+    min-height: 380px;
+    height: 420px;
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    z-index: 0;
+}
+.dark .election-map-container {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+.election-map-container.leaflet-container {
+    font-family: inherit;
+}
+.election-map-container .leaflet-popup-content-wrapper {
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+.election-map-container .leaflet-popup-content {
+    margin: 12px 14px;
+}
+.election-marker,
+.polling-marker {
+    background: transparent !important;
+    border: none !important;
+}
+.election-marker-pin {
+    width: 36px;
+    height: 36px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border: 2px solid white;
+}
+.election-marker-pin span {
+    transform: rotate(45deg);
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+}
+.polling-marker-pin {
+    font-size: 22px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+.map-legend {
+    @apply glass-card rounded-xl p-4 text-sm;
+}
+.map-region-list button {
+    @apply w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition text-sm flex justify-between items-center;
+}
+.map-region-list button:hover {
+    @apply text-gov-accent;
+}
+
+/* Animations */
+@keyframes countUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-count {
+    animation: countUp 0.5s ease-out forwards;
+}
+
+/* Print voter pass */
+@media print {
+    .no-print { display: none !important; }
+    .print-only { display: block !important; }
+}
+
+/* Accessibility focus */
+*:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
